@@ -45,7 +45,7 @@ pipeline {
                     sh '''
                         mkdir -p deployment
                         cd deployment
-                        cp ../build/app-package.txt .
+                        cp ../build/app1-package.txt .
                     '''
                     echo "Application deployed successfully"
                 }
