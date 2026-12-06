@@ -16,9 +16,7 @@ pipeline {
                 script {
                     echo "Application build started"
                     sh '''
-                        mkdir -p build
-                        cd build
-                        echo "Application package generated successfully" > app-package.txt
+                        echo "Build process started"
                     '''    
                 }
             }
