@@ -16,6 +16,7 @@ pipeline {
                 script {
                     echo "Application build started"
                     sh '''
+			rm -rf build
                         echo "Build process started"
                     '''    
                 }
