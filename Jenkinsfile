@@ -1,0 +1,74 @@
+def validationStatus
+
+pipeline {
+    agent any
+
+    stages {
+        stage('checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/sambitrout-404/jenkins-cicd-demo.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                script {
+                    echo "Application build started"
+                    sh '''
+                        mkdir -p build
+                        cd build
+                        echo "Application package generated successfully" > app-package.txt
+                    '''    
+                }
+            }
+        }
+
+        stage('Test') {
+            steps {
+                script {
+                        validationStatus = sh(script: 'test -f build/app-package.txt', returnStatus:true)
+                if (validationStatus == 0) {
+                    echo "Package validation successful"
+                } else {
+                    echo "Package validation unsuccessful"
+                    error('Pipeline failed')
+                }
+
+                }
+            }
+        }
+
+        stage('Archive') {
+            steps {
+                archiveArtifacts artifacts: 'build/app-package.txt', fingerprint: true
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                script {
+                    echo "Application deployment started"
+                    sh '''
+                        mkdir -p deployment
+                        cd deployment
+                        cp ../build/app-package.txt .
+                    '''
+                    echo "Application deployed successfully"
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo "Pipeline completed successfully"
+        }
+        failure {
+            echo "Pipeline failed. Please check the logs"
+        }
+        always {
+            echo "Pipeline execution completed"
+        }
+    }
+}
