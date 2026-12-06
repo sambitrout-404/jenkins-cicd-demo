@@ -16,8 +16,9 @@ pipeline {
                 script {
                     echo "Application build started"
                     sh '''
-			rm -rf build
-                        echo "Build process started"
+			mkdir -p build
+			cd build
+			echo "Application package generated successfully" > app-package.txt
                     '''    
                 }
             }
@@ -26,12 +27,7 @@ pipeline {
         stage('Test') {
             steps {
                 script {
-                        validationStatus = sh(script: 'test -f build/app-package.txt', returnStatus:true)
-                if (validationStatus == 0) {
-                    echo "Package validation successful"
-                } else {
-                    echo "Package validation unsuccessful"
-                    error('Pipeline failed')
+                       error("Test execution failed")
                 }
 
                 }
