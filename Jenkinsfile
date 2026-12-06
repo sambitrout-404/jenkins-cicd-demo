@@ -27,7 +27,13 @@ pipeline {
         stage('Test') {
             steps {
                 script {
-					error("Test execution failed")
+					validationStatus = sh(script: 'test -f build/app-package.txt', returnStatus:true)
+                if (validationStatus == 0) {
+                    echo "Package validation successful"
+                } else {
+                    echo "Package validation unsuccessful"
+                    error('Pipeline failed')
+                }
                 }
             }
         }
