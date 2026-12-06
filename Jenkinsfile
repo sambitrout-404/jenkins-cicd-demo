@@ -16,9 +16,9 @@ pipeline {
                 script {
                     echo "Application build started"
                     sh '''
-			mkdir -p build
-			cd build
-			echo "Application package generated successfully" > app-package.txt
+						mkdir -p build
+						cd build
+						echo "Application package generated successfully" > app-package.txt
                     '''    
                 }
             }
@@ -27,7 +27,7 @@ pipeline {
         stage('Test') {
             steps {
                 script {
-                       error("Test execution failed")
+					error("Test execution failed")
                 }
 
                 }
