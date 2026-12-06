@@ -29,8 +29,6 @@ pipeline {
                 script {
 					error("Test execution failed")
                 }
-
-                }
             }
         }
 
