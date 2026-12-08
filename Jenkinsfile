@@ -80,6 +80,14 @@ pipeline {
                     echo "Application: ${APP_NAME}"
                     echo "Version: ${VERSION}"
                     echo "Deployment Environment: ${DEPLOY_ENV}"
+                    withCredentials ([usernamePassword(
+                        credentialsId: 'demo-app-credentials',
+                        usernameVariable: 'APP_USER',
+                        passwordVariable: 'APP_PASSWORD'
+                    )]) {
+                        echo "Application user: ${APP_USER}"
+                        echo "Credentials loaded successfully"
+                    }
                 }
             }
         }
