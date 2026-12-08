@@ -96,7 +96,7 @@ pipeline {
                     sh '''
                         mkdir -p deployment
                         cd deployment
-                        cp ../build/app1-package.txt .
+                        cp ../build/app-package.txt .
                     '''
                     if (fileExists('deployment/app-package.txt')) {
                         echo "Deployment verification successful"
