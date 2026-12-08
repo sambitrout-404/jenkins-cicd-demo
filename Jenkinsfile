@@ -7,7 +7,14 @@ pipeline {
 		skipDefaultCheckout(true)
 	}
 
-    stages {
+	stages {
+        stage('Cleanup') {
+            steps {
+                deleteDir()
+                echo "Workspace cleaned successfully"
+            }
+        }
+
         stage('checkout') {
             steps {
                 git branch: 'main',
