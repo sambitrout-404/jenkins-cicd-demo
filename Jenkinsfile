@@ -3,17 +3,23 @@ def validationStatus
 pipeline {
     agent any
 
-	options {
-		skipDefaultCheckout(true)
-	}
+    options {
+        skipDefaultCheckout(true)
+    }
 
-	stages {
+    environment {
+        APP_NAME = 'jenkins-demo'
+        VERSION = '1.0'
+    }
+
+    stages {
         stage('Cleanup') {
             steps {
                 deleteDir()
                 echo "Workspace cleaned successfully"
             }
         }
+
 
         stage('checkout') {
             steps {
@@ -27,10 +33,12 @@ pipeline {
                 script {
                     echo "Application build started"
                     sh '''
-						mkdir -p build
-						cd build
-						echo "Application package generated successfully" > app-package.txt
+                        mkdir -p build
+                        cd build
+                        echo "Application package generated successfully" > app-package.txt
                     '''    
+                    echo "Application: ${APP_NAME}"
+                    echo "Version: ${VERSION}"
                 }
             }
         }
@@ -38,13 +46,15 @@ pipeline {
         stage('Test') {
             steps {
                 script {
-					validationStatus = sh(script: 'test -f build/app-package.txt', returnStatus:true)
+
+                    validationStatus = sh(script: 'test -f build/app-package.txt', returnStatus:true)
                 if (validationStatus == 0) {
                     echo "Package validation successful"
                 } else {
                     echo "Package validation unsuccessful"
                     error('Pipeline failed')
                 }
+
                 }
             }
         }
