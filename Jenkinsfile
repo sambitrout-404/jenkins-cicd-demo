@@ -7,7 +7,7 @@ pipeline {
         skipDefaultCheckout(true)
     }
 
-    environment {
+     environment {
         APP_NAME = 'jenkins-demo'
         VERSION = '1.0'
     }
@@ -37,8 +37,7 @@ pipeline {
                         cd build
                         echo "Application package generated successfully" > app-package.txt
                     '''    
-                    echo "Application: ${APP_NAME}"
-                    echo "Version: ${VERSION}"
+                
                 }
             }
         }
@@ -66,6 +65,9 @@ pipeline {
         }
 
         stage('Deploy') {
+            environment {
+                DEPLOY_ENV = 'Production'
+            }
             steps {
                 script {
                     echo "Application deployment started"
@@ -75,6 +77,9 @@ pipeline {
                         cp ../build/app-package.txt .
                     '''
                     echo "Application deployed successfully"
+                    echo "Application: ${APP_NAME}"
+                    echo "Version: ${VERSION}"
+                    echo "Deployment Environment: ${DEPLOY_ENV}"
                 }
             }
         }
