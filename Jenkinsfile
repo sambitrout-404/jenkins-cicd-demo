@@ -3,6 +3,10 @@ def validationStatus
 pipeline {
     agent any
 
+	options {
+		skipDefaultCheckout(true)
+	}
+
     stages {
         stage('checkout') {
             steps {
