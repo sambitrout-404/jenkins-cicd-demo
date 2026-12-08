@@ -76,6 +76,12 @@ pipeline {
                         cd deployment
                         cp ../build/app-package.txt .
                     '''
+                    if (fileExists('deployment/app-package.txt')) {
+                        echo "Deployment verification successful"
+                    } else {
+                        error('Deployment verification failed: package not found')
+                    }
+                    
                     echo "Application deployed successfully"
                     echo "Application: ${APP_NAME}"
                     echo "Version: ${VERSION}"
