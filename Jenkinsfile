@@ -58,6 +58,28 @@ pipeline {
             }
         }
 
+        stage('Parallel Tests') {
+            parallel {
+                stage('Unit Tests') {
+                    steps {
+                        echo "Running unit tests"
+                    }
+                }
+
+                stage('Integration Tests') {
+                    steps {
+                        echo "Running integration tests"
+                    }
+                }
+
+                stage('Security Tests') {
+                    steps {
+                        echo "Running security tests"
+                    }
+                }
+            }
+        }
+
         stage('Archive') {
             steps {
                 archiveArtifacts artifacts: 'build/app-package.txt', fingerprint: true
@@ -74,7 +96,7 @@ pipeline {
                     sh '''
                         mkdir -p deployment
                         cd deployment
-                        cp ../build/app-package.txt .
+                        cp ../build/app1-package.txt .
                     '''
                     if (fileExists('deployment/app-package.txt')) {
                         echo "Deployment verification successful"
